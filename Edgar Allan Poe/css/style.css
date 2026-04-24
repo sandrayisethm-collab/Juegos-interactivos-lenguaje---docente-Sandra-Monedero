@@ -1,0 +1,162 @@
+/* CSS Custom Properties for Poe Gothic Theme */
+:root {
+    --bg-base: #0a0a09; /* Very dark charcoal, almost black */
+    --bg-surface: #141312; /* Slightly lighter surface for cards */
+    --bg-surface-elevated: #1e1d1b; 
+    
+    --blood-red: #8b0000;
+    --blood-red-glow: rgba(139, 0, 0, 0.4);
+    --crimson: #5c0a0a;
+    
+    --text-primary: #e6dfd1; /* Pale parchment/bone color */
+    --text-secondary: #a89f92; /* Muted stone */
+    --text-accent: #c20e0e; /* Bright accent red */
+    
+    --gold-accent: #b89f65; /* Antique gold */
+    --gold-glow: rgba(184, 159, 101, 0.2);
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    
+    --transition-fast: 0.2s ease;
+    --transition-slow: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    
+    --glass-bg: rgba(20, 19, 18, 0.7);
+    --glass-border: rgba(230, 223, 209, 0.1);
+}
+
+/* Base Reset & Global Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body.theme-gothic {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+    background-image: radial-gradient(circle at 50% 0%, var(--bg-surface) 0%, var(--bg-base) 70%);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* Subtle Vignette Overlay */
+body.theme-gothic::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle, transparent 50%, rgba(0,0,0,0.8) 150%);
+    pointer-events: none;
+    z-index: 9999;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+a {
+    color: var(--gold-accent);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--text-accent);
+}
+
+/* Typography Enhancements */
+.text-blood { color: var(--text-accent); }
+.text-gold { color: var(--gold-accent); }
+.font-serif-italic { font-family: var(--font-heading); font-style: italic; }
+
+/* Layout Helpers */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+header {
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Glassmorphism Cards */
+.gothic-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 2rem;
+    transition: transform var(--transition-slow), box-shadow var(--transition-slow);
+    position: relative;
+    overflow: hidden;
+}
+
+.gothic-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5), 0 0 20px var(--blood-red-glow);
+    border-color: var(--crimson);
+}
+
+/* Buttons */
+.btn-gothic {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    border: 1px solid var(--gold-accent);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all var(--transition-slow);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn-gothic:hover {
+    background: var(--blood-red);
+    border-color: var(--blood-red);
+    color: #fff;
+    box-shadow: 0 0 15px var(--blood-red-glow);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.8s ease forwards;
+}
+
+/* Fade Out transition state for SPA routing */
+.fade-out {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--crimson); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--blood-red); }
